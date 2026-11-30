@@ -1,0 +1,75 @@
+/* =========================================================
+   SoftLand – index.css
+   Global: variables, base typography, navbar, buttons.
+   (Bootstrap 5 itself is loaded from the CDN in index.html)
+   ========================================================= */
+
+/* ---------- 1. Variables & base ---------- */
+:root {
+  --sl-primary: #4f5bf0;
+  --sl-primary-dark: #3a44d4;
+  --sl-violet: #7c5cfc;
+  --sl-dark: #0f1535;
+  --sl-text: #5b6280;
+  --sl-tint: #f5f6ff;
+  --sl-border: #e7e9f6;
+  --sl-radius: 20px;
+  --sl-shadow: 0 10px 30px rgba(31, 41, 120, .08);
+  --sl-shadow-lg: 0 24px 60px rgba(31, 41, 120, .18);
+  --sl-gradient: linear-gradient(135deg, #3f4fe0 0%, #7c5cfc 100%);
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: var(--sl-text);
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; line-height: 1.7; }
+section { scroll-margin-top: 70px; }
+img, svg { max-width: 100%; }
+h1, h2, h3, h4 { color: var(--sl-dark); font-weight: 800; letter-spacing: -.02em; }
+a { text-decoration: none; }
+
+/* ---------- 2. Navbar ---------- */
+.sl-navbar { padding: 1rem 0; transition: background .3s, box-shadow .3s, padding .3s; }
+.sl-navbar .nav-link { color: rgba(255, 255, 255, .85); font-weight: 600; font-size: .95rem; padding: .5rem .85rem !important; border-radius: 10px; transition: color .2s, background .2s; }
+.sl-navbar .nav-link:hover, .sl-navbar .nav-link.active { color: #fff; background: rgba(255, 255, 255, .14); }
+.sl-navbar .navbar-toggler { border: 0; box-shadow: none !important; padding: .35rem .5rem; background: rgba(255, 255, 255, .18); }
+.sl-navbar .navbar-toggler-icon { filter: invert(1); }
+
+.sl-navbar.is-scrolled { background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgba(31, 41, 120, .1); padding: .6rem 0; }
+.sl-navbar.is-scrolled .nav-link { color: var(--sl-dark); }
+.sl-navbar.is-scrolled .nav-link:hover, .sl-navbar.is-scrolled .nav-link.active { color: var(--sl-primary); background: var(--sl-tint); }
+.sl-navbar.is-scrolled .navbar-toggler { background: var(--sl-tint); }
+.sl-navbar.is-scrolled .navbar-toggler-icon { filter: none; }
+
+.sl-brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: -.03em; }
+.sl-brand:hover { color: #fff; }
+.sl-navbar.is-scrolled .sl-brand { color: var(--sl-dark); }
+.sl-brand__icon { width: 36px; height: 36px; border-radius: 11px; display: inline-grid; place-items: center; background: #fff; color: var(--sl-primary); font-size: 1.1rem; }
+.sl-navbar.is-scrolled .sl-brand__icon { background: var(--sl-gradient); color: #fff; }
+.sl-brand--light { color: #fff; }
+
+/* Mobile menu panel */
+@media (max-width: 991.98px) {
+  .sl-navbar .navbar-collapse { background: #fff; border-radius: 16px; margin-top: .75rem; padding: 1rem; box-shadow: var(--sl-shadow-lg); }
+  .sl-navbar .navbar-collapse .nav-link { color: var(--sl-dark); }
+  .sl-navbar .navbar-collapse .nav-link:hover, .sl-navbar .navbar-collapse .nav-link.active { color: var(--sl-primary); background: var(--sl-tint); }
+  .sl-navbar .btn-sl-nav { width: 100%; background: var(--sl-gradient); color: #fff; }
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn-sl-nav { background: #fff; color: var(--sl-primary); font-weight: 700; border-radius: 50rem; padding: .55rem 1.3rem; transition: transform .2s, box-shadow .2s; }
+.btn-sl-nav:hover { color: var(--sl-primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .15); }
+.sl-navbar.is-scrolled .btn-sl-nav { background: var(--sl-gradient); color: #fff; }
+
+.btn-sl-primary { background: var(--sl-gradient); color: #fff; font-weight: 700; border: 0; border-radius: 50rem; padding: .8rem 1.6rem; transition: transform .2s, box-shadow .2s; }
+.btn-sl-primary:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 12px 26px rgba(79, 91, 240, .4); }
+.btn-sl-outline { color: var(--sl-primary); font-weight: 700; border: 2px solid var(--sl-primary); border-radius: 50rem; padding: .7rem 1.5rem; background: transparent; transition: all .2s; }
+.btn-sl-outline:hover { background: var(--sl-primary); color: #fff; transform: translateY(-3px); box-shadow: 0 12px 26px rgba(79, 91, 240, .3); }
+
+/* App store buttons */
+.store-btn { display: inline-flex; align-items: center; gap: .8rem; background: #0b0f2b; color: #fff; padding: .7rem 1.4rem; border-radius: 14px; font-weight: 700; line-height: 1.15; min-width: 190px; border: 1px solid rgba(255, 255, 255, .15); transition: transform .25s, box-shadow .25s; }
+.store-btn i { font-size: 1.9rem; }
+.store-btn small { display: block; font-size: .68rem; font-weight: 500; opacity: .75; }
+.store-btn:hover { color: #fff; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+.store-btn--light { background: #fff; color: var(--sl-dark); border-color: #fff; }
+.store-btn--light:hover { color: var(--sl-dark); }
